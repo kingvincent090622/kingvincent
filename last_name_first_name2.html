@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>King Vincent Penaflorida</title>
+<!-- Font Awesome & Devicons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"/>
+<!-- Particles.js -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<style>
+:root {
+  --primary: #ff3c3c;
+  --secondary: #00f0ff;
+  --accent1: #ff6a00;
+  --accent2: #ff00f7;
+  --bg-dark: rgba(20,20,28,0.7);
+  --bg-light: rgba(240,240,240,0.9);
+}
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+/* Text Effects */
+
+/* All headings fade-in on scroll already handled by fade-in class */
+
+/* Gradient hover for h1 and h2 */
+h1, h2 {
+  background: linear-gradient(90deg, var(--secondary), var(--accent1), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: all 0.5s ease;
+}
+
+h1:hover, h2:hover {
+  background-position: 100% 0;
+  transform: scale(1.05);
+  text-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+/* Paragraph hover effect */
+p, li {
+  transition: all 0.4s ease;
+  cursor: default;
+}
+
+p:hover, li:hover {
+  color: var(--accent1);
+  transform: scale(1.02);
+  text-shadow: 0 0 5px rgba(255,255,255,0.3);
+}
+
+/* Newspaper-box content hover effect */
+.newspaper-box:hover p, .newspaper-box:hover li {
+  color: var(--accent2);
+  transform: scale(1.03);
+}
+
+/* Smooth fade-in with upward motion already handled by fade-in class */
+
+/* About Me Hover Effects */
+.profile-image img, .newspaper-box {
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.profile-image img:hover {
+  transform: scale(1.05) rotate(3deg);
+  box-shadow: 0 15px 30px rgba(255,255,255,0.3);
+}
+
+.newspaper-box:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,240,255,0.4), 0 0 10px rgba(255,60,60,0.3);
+}
+
+/* Fade-in Animation on Scroll */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html { scroll-behavior: smooth; }
+/* Background container */
+body, html {
+  height: 100%;
+  overflow-x: hidden;
+  position: relative;
+}
+#particles-js {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  top: 0;
+  left: 0;
+}
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.3);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  padding: 15px 0;
+  backdrop-filter: blur(5px);
+}
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+.navbar a {
+  color: var(--secondary);
+  text-decoration: none;
+  font-weight: bold;
+  position: relative;
+  padding: 5px 0;
+  transition: 0.3s ease;
+}
+.navbar a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--secondary), var(--accent2));
+  transition: 0.3s ease;
+}
+.navbar a:hover::after { width: 100%; }
+.navbar a:hover { color: white; }
+/* Dark Mode Button */
+.dark-mode-toggle {
+  position: fixed;
+  top: 15px;
+  right: 20px;
+  background: var(--secondary);
+  color: black;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-weight: bold;
+  z-index: 1001;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.dark-mode .dark-mode-toggle {
+  background: var(--accent2);
+  color: white;
+}
+/* Hero Section */
+.hero {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: rgba(0,0,0,0.2);
+}
+.hero-left, .hero-right {
+  flex:1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 50px;
+  height: 100vh;
+  transition: all 0.5s ease;
+  background: transparent;
+  text-align: center;
+}
+.hero-left h1, .hero-right h1 {
+  font-size: 4rem;
+  background: linear-gradient(90deg, var(--secondary), var(--accent1), var(--accent2));
+  -webkit-background-clip: text;
+  color: transparent;
+  text-align: center;
+}
+.hero-left p, .hero-right p {
+  font-size: 1.5rem;
+  margin-top: 20px;
+  text-align: center;
+  color: white;
+}
+/* Hero image */
+.hero img {
+  width: 300px;
+  transition: transform 0.5s ease;
+  margin-top: 30px;
+}
+.hero img:hover { transform: scale(1.1) rotate(5deg); }
+/* Shapes */
+.shape {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  opacity: 0.7;
+  animation: float 6s ease-in-out infinite;
+}
+.shape.circle { border-radius: 50%; background: var(--secondary); }
+.shape.triangle { clip-path: polygon(50% 0%, 0% 100%, 100% 100%); background: var(--accent2); }
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg);}
+  50% { transform: translateY(-20px) rotate(45deg);}
+}
+/* Sections */
+section {
+  padding: 100px 50px;
+  background: rgba(20,20,28,0.5);
+  color: white;
+  border-radius: 20px;
+  margin: 50px;
+}
+section h2 {
+  font-size: 3rem;
+  background: linear-gradient(90deg, var(--secondary), var(--accent2));
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 30px;
+  text-align: center;
+}
+/* Vintage Newspaper Style */
+.newspaper-section {
+  max-width: 1900px;
+  margin: 50px auto;
+  padding: 100px 50px;          /* same padding */
+  background: rgba(20,20,28,0.5); /* same semi-transparent background as Skills */
+  color: #fff;                   /* white text */
+  font-family: 'Georgia', 'Times New Roman', serif;
+  border-radius: 20px;           /* same rounded corners */
+}
+
+
+.newspaper-header {
+  display: flex;
+  justify-content: center; /* center name */
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+.newspaper-header .special-edition {
+  display: none; /* optional: hide small edition text to clean design */
+}
+
+.name-header {
+  font-size: 3rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.newspaper-content {
+  display: flex;           /* horizontal layout */
+  flex-wrap: wrap;         /* wrap on small screens */
+  justify-content: center; /* center all boxes */
+  gap: 30px;
+}
+
+.profile-image, .newspaper-box {
+  flex: 0 0 300px;         /* fixed width like skill cards */
+}
+
+.profile-image img {
+  width: 100%;
+  border-radius: 15px;
+  border: 2px solid var(--secondary);
+}
+
+.newspaper-box {
+  background: rgba(0,0,0,0.7); /* match skill cards background */
+  border-radius: 15px;
+  padding: 20px;
+  border: 1px solid var(--secondary);
+}
+
+.newspaper-box h2 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+  border-bottom: 1px solid var(--secondary);
+  padding-bottom: 5px;
+}
+
+.newspaper-box p, .newspaper-box ul {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #fff; /* match skills text */
+}
+
+.newspaper-box ul {
+  padding-left: 20px;
+}
+
+.newspaper-footer {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--secondary);
+  padding-top: 10px;
+  color: #fff;
+}
+
+
+
+/* Skills */
+.skill-scroll-wrapper {
+  overflow: hidden;
+  width: 100%;
+  }
+.skill-bars {
+  display: flex;
+  gap: 200px; /* doubled gap */
+  animation: scrollSkills 20s linear infinite;
+  width: max-content;
+}
+
+
+/* Infinite scrolling trick */
+@keyframes scrollSkills {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.skill-card {
+  flex: 0 0 auto;
+  width: 180px;
+  height: 220px;
+  perspective: 1000px;
+}
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+.skill-card:hover .card-inner { transform: rotateY(180deg); }
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  backface-visibility: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+.card-front {
+  background: rgba(0,0,0,0.7);
+  color: var(--secondary);
+}
+.card-front i { font-size: 3rem; margin-bottom: 10px; }
+.card-back {
+  background: linear-gradient(135deg, var(--primary), var(--accent2));
+  color: white;
+  transform: rotateY(180deg);
+  padding: 20px;
+  font-size: 1rem;
+  text-align: center;
+}
+/* Button effect */
+.button-glow {
+  display: inline-block;
+  padding: 15px 30px;
+  background: linear-gradient(90deg, var(--secondary), var(--accent1));
+  color: white;
+  border-radius: 50px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.button-glow:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px var(--secondary), 0 0 40px var(--accent2);
+}
+/*contact section*/
+
+.contact-section {
+  background: rgba(0, 0, 0, 0.6); /* semi-transparent */
+  color: #fff;
+  padding: 100px 50px;
+  position: relative;
+}
+
+.contact-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative; /* needed for overlay positioning */
+}
+
+.contact-info {
+  flex: 1;
+  position: relative;
+}
+
+.contact-bg-text {
+  font-size: clamp(40px, 12vw, 150px);
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.05);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  white-space: nowrap;
+}
+
+.contact-title {
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: bold;
+  color: #f9d71c;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  position: relative;
+  z-index: 1;
+  margin-bottom: 30px;
+}
+
+.contact-details p {
+  margin: 10px 0;
+  z-index: 1;
+  position: relative;
+}
+
+.contact-details i {
+  color: #f9d71c;
+  margin-right: 10px;
+}
+
+.contact-details a {
+  color: #f9d71c;
+  text-decoration: none;
+}
+
+.contact-details a:hover {
+  text-decoration: underline;
+}
+
+.contact-form {
+  flex: 1;
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 15px;
+  background: transparent;
+  border: 1px solid #555;
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+}
+
+.contact-form textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.contact-form .checkbox {
+  font-size: 14px;
+}
+
+.contact-form button {
+  padding: 15px;
+  background: #f9d71c;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  background: #e6c200;
+}
+
+/* Dark Mode Styles */
+.dark-mode body, .dark-mode section {
+  background: rgba(10,10,15,0.7) !important;
+}
+.dark-mode section { color: #ddd; }
+.dark-mode .navbar { background: rgba(0,0,0,0.5); }
+.dark-mode .navbar a { color: var(--accent2); }
+.dark-mode .navbar a:hover { color: white; }
+/* Responsive */
+@media (max-width: 900px) {
+  .hero { flex-direction: column; }
+  .hero-left, .hero-right { clip-path: none; text-align: center; }
+}
+</style>
+</head>
+<body>
+<!-- Dark Mode Toggle -->
+<div class="dark-mode-toggle" id="darkToggle">Dark Mode</div>
+<!-- Particles Background -->
+<div id="particles-js"></div>
+<!-- Navbar -->
+<nav class="navbar">
+<ul>
+<li><a href="#about">About Me</a></li>
+<li><a href="#career">Career Goal</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+<!-- Hero -->
+<section class="hero">
+<div class="hero-left">
+<h1>Hello, I'm King Vincent</h1>
+<p>BSIT Student | Web Developer | Tech Enthusiast</p>
+<a href="#contact" class="button-glow">Contact Me</a>
+<img src="prof.jpg" alt="Profile">
+</div>
+<div class="hero-right">
+<h1>Let's Build Cool Things!</h1>
+<p>Passionate about coding, design, and problem-solving.</p>
+<img src="prof.jpg" alt="Profile">
+<div class="shape circle" style="top:20%; left:30%; width:40px; height:40px;"></div>
+<div class="shape triangle" style="top:50%; left:60%; width:30px; height:30px;"></div>
+</div>
+</section>
+<!-- About Me -->
+<section id="about" class="newspaper-section">
+  <div class="newspaper-header">
+    <h1 class="name-header">KING VINCENT ESPACIO</h1>
+  </div>
+
+  <div class="newspaper-content">
+    <!-- Profile Image -->
+    <div class="profile-image">
+      <img src="prof.jpg" alt="Profile Picture">
+    </div>
+
+    <!-- About Me -->
+    <div class="newspaper-box">
+      <h2>About Me</h2>
+      <p>I’m a BSIT student with a passion for technology and creativity. I love gaming, but discovering web development turned curiosity into skill. Step by step, I’ve learned to turn ideas into code and bring projects to life.</p>
+    </div>
+
+    <!-- Fun Facts -->
+    <div class="newspaper-box">
+      <h2>Fun Facts</h2>
+      <ul>
+        <li>I enjoy coding challenges and building web apps.</li>
+        <li>I love running and staying active.</li>
+        <li>Always learning new tech skills and frameworks.</li>
+      </ul>
+    </div>
+
+    <!-- Bio -->
+    <div class="newspaper-box">
+      <h2>Bio</h2>
+      <p>Age: 20 <br> Birthday: April 18, 2005 <br> Location: Digos City</p>
+    </div>
+
+    <!-- Favorites -->
+    <div class="newspaper-box">
+      <h2>Favorites</h2>
+      <p>Favorite Programming Language: C# <br> Favorite Hobby: Running and Gaming</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="newspaper-footer">
+    <p>Email: kingvincentespacio18@gmail.com | Contact: 09702455037 | Website: yourwebsite.com</p>
+  </div>
+</section>
+
+
+<!-- Career Goal -->
+<section id="career">
+  <div class="vintage-section">
+    <h2>Career Goal</h2>
+    <div class="vintage-content">
+      <p>
+        My career goal is to <strong>contribute meaningfully to technology and public safety</strong>, 
+        using my skills in development and problem-solving. I aim to create innovative solutions 
+        that leave a tangible impact and a legacy of creativity in every project.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<!-- Skills -->
+<!-- Skills -->
+<section id="skills">
+  <h2>Technical Skills</h2>
+  <div class="skill-scroll-wrapper">
+    <div class="skill-bars">
+      <div class="skill-card">
+        <div class="card-inner">
+          <div class="card-front"><i class="fab fa-html5"></i><p>HTML</p></div>
+          <div class="card-back">Markup language for web content.</div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="card-inner">
+          <div class="card-front"><i class="fab fa-css3-alt"></i><p>CSS</p></div>
+          <div class="card-back">Style sheet language for designing web pages.</div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="card-inner">
+          <div class="card-front"><i class="fab fa-js"></i><p>JavaScript</p></div>
+          <div class="card-back">Programming language for web interactivity.</div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="card-inner">
+          <div class="card-front"><i class="fas fa-database"></i><p>Database</p></div>
+          <div class="card-back">Manage and organize data efficiently.</div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="card-inner">
+          <div class="card-front"><i class="devicon-csharp-plain colored"></i><p>C#</p></div>
+          <div class="card-back">Modern language for apps and games.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  // Clone the 5 skills once for seamless looping
+  const skillBars = document.querySelector('.skill-bars');
+  skillBars.innerHTML += skillBars.innerHTML;
+</script>
+
+<!-- Contact -->
+<!-- Contact Section -->
+<section id="contact" class="contact-section">
+  <div class="contact-container">
+    <!-- Left Info -->
+    <div class="contact-info">
+      <h1 class="contact-bg-text">CONTACT</h1>
+      <h2 class="contact-title">GET IN TOUCH</h2>
+      <p>Don’t be shy! Feel free to get in touch with me. 
+        I’m always open to discussing new projects, creative ideas, 
+        or opportunities to be part of your vision.</p>
+      <div class="contact-details">
+  <p><i class="fas fa-envelope"></i> Mail me:   <a href="mailto:kingvincentespacio18@gmail.com" target="_blank">kingvincentespacio18@gmail.com</i></a></p>
+  <p><i class="fas fa-phone"></i> Call me: 09702455037</p>
+  <p><i class="fab fa-facebook-f"></i> Facebook: <a href="https://www.facebook.com/kingvincentespacio06" target="_blank">KingVincent Penaflorida</a></p>
+</div>
+
+
+    <!-- Right Form -->
+    <div class="contact-form">
+      <form>
+        <input type="Facebook" placeholder="Enter your name" required>
+        <input type="email" placeholder="Enter a valid email address" required>
+        <textarea placeholder="Enter your message" required></textarea>
+        
+        <label class="checkbox">
+          <input type="checkbox" required> I accept the Terms of Service
+        </label>
+        
+        <button type="submit">SUBMIT</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+// Initial Particles.js configuration
+let particlesConfigLight = {
+"particles": {"number": {"value": 80}, "color": {"value": "#00f0ff"}, "shape": {"type": "circle"}, "opacity": {"value": 0.5}, "size": {"value": 3}, "line_linked": {"enable": true, "distance": 150, "color": "#00f0ff", "opacity": 0.4, "width": 1}, "move": {"enable": true, "speed": 2, "direction": "none", "out_mode": "bounce"}},
+"interactivity": {"detect_on": "canvas", "events": {"onhover": {"enable": true, "mode": "repulse"}, "onclick": {"enable": true, "mode": "push"}}, "modes": {"repulse": {"distance": 100}, "push": {"particles_nb": 4}}},
+"retina_detect": true
+};
+let particlesConfigDark = {
+"particles": {"number": {"value": 80}, "color": {"value": "#ff00f7"}, "shape": {"type": "circle"}, "opacity": {"value": 0.5}, "size": {"value": 3}, "line_linked": {"enable": true, "distance": 150, "color": "#ff00f7", "opacity": 0.4, "width": 1}, "move": {"enable": true, "speed": 2, "direction": "none", "out_mode": "bounce"}},
+"interactivity": {"detect_on": "canvas", "events": {"onhover": {"enable": true, "mode": "repulse"}, "onclick": {"enable": true, "mode": "push"}}, "modes": {"repulse": {"distance": 100}, "push": {"particles_nb": 4}}},
+"retina_detect": true
+};
+particlesJS("particles-js", particlesConfigLight);
+document.getElementById("darkToggle").addEventListener("click", function() {
+document.body.classList.toggle("dark-mode");
+let isDark = document.body.classList.contains("dark-mode");
+// Reload particles with different colors
+document.getElementById("particles-js").innerHTML = "";
+particlesJS("particles-js", isDark ? particlesConfigDark : particlesConfigLight);
+// Change button text
+this.textContent = isDark ? "Light Mode" : "Dark Mode";
+});
+// Fade-in effect on scroll
+const faders = document.querySelectorAll('.newspaper-box, .profile-image');
+const appearOptions = { threshold: 0.2, rootMargin: "0px 0px -50px 0px" };
+
+const appearOnScroll = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, appearOptions);
+
+faders.forEach(fader => {
+  fader.classList.add('fade-in');
+  appearOnScroll.observe(fader);
+});
+
+</script>
+
+</body>
+</html>
